@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师管理界面 - 在线考试系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="teacher-header">
+            <h1>教师管理界面</h1>
+            <button class="btn btn-primary" onclick="location.href='index.html'">返回首页</button>
+        </header>
+
+        <div class="teacher-content">
+            <!-- 学生信息管理 -->
+            <section class="section">
+                <h2>学生信息管理</h2>
+                <div class="upload-section">
+                    <input type="file" id="studentFileInput" accept=".txt,.csv" style="display: none;">
+                    <button class="btn btn-secondary" onclick="document.getElementById('studentFileInput').click()">
+                        上传学生信息文件
+                    </button>
+                    <button class="btn btn-info" onclick="showStudentFormat()">查看格式要求</button>
+                    <div id="studentList" class="student-list"></div>
+                </div>
+            </section>
+
+            <!-- 题库管理 -->
+            <section class="section">
+                <h2>题库管理</h2>
+                <div class="upload-section">
+                    <input type="file" id="questionBankInput" accept=".txt" style="display: none;">
+                    <button class="btn btn-secondary" onclick="document.getElementById('questionBankInput').click()">
+                        加载题库文件
+                    </button>
+                    <div id="questionBankStatus" class="status-info"></div>
+                </div>
+            </section>
+
+            <!-- 考试管理 -->
+            <section class="section">
+                <h2>考试管理</h2>
+                <button class="btn btn-primary" onclick="showCreateExamModal()">创建新考试</button>
+                <div id="examList" class="exam-list"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 学生信息格式提示弹窗 -->
+    <div id="studentFormatModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('studentFormatModal')">&times;</span>
+            <h2>学生信息文件格式要求</h2>
+            <div class="format-info">
+                <p><strong>文件格式：</strong>文本文件（.txt 或 .csv）</p>
+                <p><strong>编码：</strong>UTF-8</p>
+                <p><strong>格式要求：</strong></p>
+                <ul>
+                    <li>第一行必须是表头：<code>学号,姓名,班级,专业</code></li>
+                    <li>每行一个学生，用逗号分隔</li>
+                    <li>编码必须为UTF-8</li>
+                </ul>
+                <p><strong>格式示例：</strong></p>
+                <pre>学号,姓名,班级,专业
+2021001,张三,233,软工
+2021002,李四,计算机1班,计算机科学与技术
+2021003,王五,计算机2班,软件工程</pre>
+            </div>
+            <button class="btn btn-primary" onclick="closeModal('studentFormatModal')">我知道了</button>
+        </div>
+    </div>
+
+    <!-- 创建考试弹窗 -->
+    <div id="createExamModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeModal('createExamModal')">&times;</span>
+            <h2>创建新考试</h2>
+            <div class="create-exam-form">
+                <div class="form-group">
+                    <label>考试名称：</label>
+                    <input type="text" id="examNameInput" placeholder="请输入考试名称">
+                </div>
+                <div class="form-group">
+                    <label>选择题目（每种题型必须且只能选择1道）：</label>
+                    <div id="questionSelection" class="question-selection"></div>
+                </div>
+                <button class="btn btn-primary" onclick="createExam()">创建考试</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 成绩查看弹窗 -->
+    <div id="scoreModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeModal('scoreModal')">&times;</span>
+            <h2 id="scoreModalTitle">考试成绩</h2>
+            <div id="scoreContent" class="score-content">
+                <div id="scoreStats" class="score-stats"></div>
+                <div id="scoreTable" class="score-table"></div>
+                <div class="export-buttons">
+                    <button class="btn btn-primary" onclick="exportToExcel()">导出Excel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/teacher.js"></script>
+</body>
+</html>
+
+

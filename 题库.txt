@@ -1,0 +1,57 @@
+[题目类型:选择题]
+题目ID:Q001
+题干:在HTML中，以下哪个标签用于创建超链接？
+选项A:<link>
+选项B:<a>
+选项C:<href>
+选项D:<url>
+正确答案:B
+分值:10
+解析:<a>标签是HTML中用于创建超链接的标准标签。它通过href属性指定链接的目标地址。
+
+[题目类型:填空题]
+题目ID:Q002
+题干:JavaScript中，用于声明变量的关键字有var、let和______。
+正确答案:const
+分值:10
+解析:const是ES6引入的关键字，用于声明常量。一旦声明，其值不能被重新赋值。
+
+[题目类型:程序阅读题]
+题目ID:Q003
+题干:阅读以下代码，写出程序的输出结果。
+
+```javascript
+function test() {
+    var a = 1;
+    function inner() {
+        console.log(a);
+        var a = 2;
+    }
+    inner();
+    console.log(a);
+}
+test();
+```
+
+正确答案:undefined 1
+分值:15
+解析:由于JavaScript的变量提升（hoisting），在inner函数中，var a会被提升到函数顶部，但赋值不会提升。因此第一次console.log(a)输出undefined，第二次输出1。
+
+[题目类型:编程题]
+题目ID:Q004
+题干:请编写一个函数calculateArea，用于计算矩形的面积。函数接收两个参数width和height，返回width和height的乘积。
+
+要求：
+1. 函数名必须为calculateArea
+2. 函数必须返回计算结果
+3. 使用乘法运算
+
+测试用例：
+- calculateArea(5, 3) 应该返回 15
+- calculateArea(10, 4) 应该返回 40
+
+正确答案:function calculateArea(width, height) { return width * height; }
+分值:20
+解析:这是一个基础的函数编写题，考查函数定义、参数使用和返回值。编程题采用部分匹配给分机制。
+
+

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生答题界面 - 在线考试系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="student-header">
+            <h1>学生答题界面</h1>
+            <button class="btn btn-primary" onclick="location.href='index.html'">返回首页</button>
+        </header>
+
+        <!-- 考试选择界面 -->
+        <div id="examSelectionView" class="exam-selection-view">
+            <h2>请选择要参加的考试</h2>
+            <div id="availableExams" class="available-exams"></div>
+            <div class="student-info-section">
+                <h3>学生信息</h3>
+                <div class="form-group">
+                    <label>学号：</label>
+                    <input type="text" id="studentIdInput" placeholder="请输入学号">
+                </div>
+                <div class="form-group">
+                    <label>姓名：</label>
+                    <input type="text" id="studentNameInput" placeholder="请输入姓名">
+                </div>
+                <button class="btn btn-primary" onclick="startExam()">开始考试</button>
+            </div>
+        </div>
+
+        <!-- 答题界面 -->
+        <div id="examView" class="exam-view" style="display: none;">
+            <div class="exam-header">
+                <div class="exam-info">
+                    <h2 id="examTitle">考试名称</h2>
+                    <div class="exam-meta">
+                        <span>剩余时间：<span id="countdown">60:00</span></span>
+                        <span>答题进度：<span id="progress">已完成 0/4 题</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exam-body">
+                <div class="question-nav">
+                    <h3>题目导航</h3>
+                    <div id="questionNavList" class="nav-list"></div>
+                </div>
+
+                <div class="question-content">
+                    <div id="questionDisplay" class="question-display"></div>
+                    <div class="answer-area" id="answerArea"></div>
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">上一题</button>
+                        <button class="btn btn-secondary" id="nextBtn" onclick="nextQuestion()">下一题</button>
+                        <button class="btn btn-danger" onclick="submitExam()">提交试卷</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 成绩查看界面 -->
+        <div id="scoreView" class="score-view" style="display: none;">
+            <h2>考试成绩</h2>
+            <div id="scoreSummary" class="score-summary"></div>
+            <div id="scoreDetails" class="score-details"></div>
+            <button class="btn btn-primary" onclick="location.reload()">返回</button>
+        </div>
+    </div>
+
+    <!-- 考试说明弹窗 -->
+    <div id="examNoticeModal" class="modal">
+        <div class="modal-content">
+            <h2 id="noticeExamTitle">考试说明</h2>
+            <div id="examNoticeContent" class="exam-notice-content"></div>
+            <button class="btn btn-primary" onclick="startAnswering()">开始答题</button>
+        </div>
+    </div>
+
+    <!-- 提交确认弹窗 -->
+    <div id="submitConfirmModal" class="modal">
+        <div class="modal-content">
+            <h2>确认提交</h2>
+            <p>提交后将无法修改答案，确定要提交吗？</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeModal('submitConfirmModal')">取消</button>
+                <button class="btn btn-danger" onclick="confirmSubmit()">确认提交</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
+
+

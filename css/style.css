@@ -1,0 +1,735 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 角色选择页面 */
+.role-selection {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.role-selection h1 {
+    font-size: 2.5em;
+    margin-bottom: 50px;
+    color: #2c3e50;
+}
+
+.role-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.role-btn {
+    width: 300px;
+    padding: 40px;
+    background: white;
+    border: 2px solid #3498db;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.role-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    background: #3498db;
+    color: white;
+}
+
+.role-btn h2 {
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.role-btn p {
+    font-size: 1em;
+    color: #666;
+}
+
+.role-btn:hover p {
+    color: white;
+}
+
+/* 头部 */
+header {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    color: #2c3e50;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+}
+
+.btn-secondary {
+    background: #95a5a6;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.btn-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-info:hover {
+    background: #138496;
+}
+
+/* 内容区域 */
+.teacher-content, .student-content {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+.section h2 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+/* 上传区域 */
+.upload-section {
+    margin-bottom: 20px;
+}
+
+.upload-section button {
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.status-info {
+    margin-top: 10px;
+    padding: 10px;
+    background: #e8f4f8;
+    border-radius: 5px;
+    color: #2c3e50;
+}
+
+/* 学生列表 */
+.student-list {
+    margin-top: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.student-item {
+    padding: 10px;
+    background: #f8f9fa;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* 考试列表 */
+.exam-list {
+    margin-top: 20px;
+}
+
+.exam-item {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.exam-item h3 {
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.exam-item-info {
+    flex: 1;
+}
+
+.exam-item-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.exam-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.exam-status.submitted {
+    background: #27ae60;
+    color: white;
+}
+
+.exam-status.pending {
+    background: #f39c12;
+    color: white;
+}
+
+/* 弹窗样式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.large-modal {
+    max-width: 900px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+}
+
+.close:hover {
+    color: #000;
+}
+
+/* 格式信息 */
+.format-info {
+    margin: 20px 0;
+}
+
+.format-info pre {
+    background: #f4f4f4;
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin-top: 10px;
+}
+
+.format-info code {
+    background: #f4f4f4;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* 题目选择 */
+.question-selection {
+    margin-top: 20px;
+}
+
+.question-type-group {
+    margin-bottom: 30px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.question-type-group h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 5px;
+}
+
+.question-item {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.question-item:hover {
+    border-color: #3498db;
+}
+
+.question-item.selected {
+    border-color: #3498db;
+    background: #e8f4f8;
+}
+
+.question-item input[type="checkbox"] {
+    margin-right: 10px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.question-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.question-id {
+    font-weight: bold;
+    color: #3498db;
+    margin-right: 10px;
+}
+
+.question-content {
+    margin-left: 30px;
+    color: #666;
+}
+
+.question-meta {
+    margin-left: 30px;
+    margin-top: 5px;
+    font-size: 14px;
+    color: #999;
+}
+
+/* 表单 */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    font-family: monospace;
+}
+
+/* 学生答题界面 */
+.exam-selection-view {
+    background: white;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.available-exams {
+    margin-bottom: 30px;
+}
+
+.available-exam-item {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.available-exam-item:hover {
+    background: #e8f4f8;
+    transform: translateX(5px);
+}
+
+.student-info-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #eee;
+}
+
+/* 答题界面 */
+.exam-view {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.exam-header {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.exam-info h2 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.exam-meta {
+    display: flex;
+    gap: 30px;
+    color: #666;
+}
+
+.exam-meta span {
+    font-weight: bold;
+}
+
+#countdown {
+    color: #e74c3c;
+    font-size: 1.2em;
+}
+
+.exam-body {
+    display: flex;
+    gap: 20px;
+}
+
+.question-nav {
+    width: 200px;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    height: fit-content;
+}
+
+.question-nav h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-item {
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.nav-item:hover {
+    background: #e8f4f8;
+}
+
+.nav-item.active {
+    background: #3498db;
+    color: white;
+    border-color: #2980b9;
+}
+
+.nav-item.answered {
+    border-color: #27ae60;
+}
+
+.question-content {
+    flex: 1;
+}
+
+.question-display {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.question-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.question-text {
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.question-options {
+    margin-top: 15px;
+}
+
+.option-item {
+    padding: 10px;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid #ddd;
+}
+
+.option-item:hover {
+    border-color: #3498db;
+    background: #e8f4f8;
+}
+
+.option-item input[type="radio"] {
+    margin-right: 10px;
+}
+
+.code-block {
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    margin: 15px 0;
+    white-space: pre-wrap;
+}
+
+.answer-area {
+    margin: 20px 0;
+}
+
+.answer-area input[type="text"],
+.answer-area textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.answer-area textarea {
+    min-height: 200px;
+    font-family: monospace;
+}
+
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+/* 成绩查看 */
+.score-view {
+    background: white;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.score-summary {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.score-summary h3 {
+    font-size: 2em;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.score-details {
+    margin-bottom: 20px;
+}
+
+.score-item {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+}
+
+.score-item.correct {
+    border-left-color: #27ae60;
+}
+
+.score-item.incorrect {
+    border-left-color: #e74c3c;
+}
+
+.score-item h4 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.score-item-detail {
+    margin: 5px 0;
+    padding: 5px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.score-item-detail:last-child {
+    border-bottom: none;
+}
+
+.score-item-detail strong {
+    color: #2c3e50;
+}
+
+/* 成绩表格 */
+.score-table {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.score-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.score-table th,
+.score-table td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+.score-table th {
+    background: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+.score-table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.score-stats {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.score-stats p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.export-buttons {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* 考试说明 */
+.exam-notice-content {
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+.exam-notice-content p {
+    margin: 10px 0;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .exam-body {
+        flex-direction: column;
+    }
+    
+    .question-nav {
+        width: 100%;
+    }
+    
+    .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+
